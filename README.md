@@ -91,7 +91,7 @@ In Theorem 3.3 (p. 10), “depending only on $n$ and $\alpha$” should not be t
 
 ### 3. The open set in the proof of Theorem 1.1
 
-On p. 11, we take the open ball $\mathcal{O}$ in the $C^4$ norm, consistently with the [definition](PrescribedLp/FourEmbedding.lean#L26) of $\mathcal{B}$. Alternatively, one may carry out the degree argument in $C^5_{\mathrm{even}}(\mathbb{S}^n)$.
+On p. 11, we take the open ball $\mathcal{O}$ in the $C^4$ norm, consistently with the [definition](PrescribedLp/FourEmbedding.lean#L26) of $\mathcal{B}$. Alternatively, one may take $\mathcal{B}=C^5_{\mathrm{even}}(\mathbb{S}^n)$ and retain the definition of $\mathcal{O}$ on p. 11.
 
 ## Build and Verification
 
