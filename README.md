@@ -2,13 +2,13 @@
 
 > **Version formalized** · The [journal article](https://doi.org/10.1016/j.aim.2024.109566), *Advances in Mathematics* **442** (2024), 109566. Page and equation numbers refer to the 15-page journal PDF.
 
-Lean 4 (`v4.37.0`) formalization of *Prescribed $L_p$ curvature problem* by Yingxiang Hu and Mohammad N. Ivaki.
+Lean 4 (`v4.37.0`) formalization of *Prescribed L<sub>p</sub> curvature problem* by Yingxiang Hu and Mohammad N. Ivaki.
 
 [Architecture](#architecture) · [Source Correspondence](#source-correspondence) · [Formalization Notes](#formalization-notes) · [Build and Verification](#build-and-verification)
 
 ## Source & Attribution
 
-- **Title** · *Prescribed $L_p$ curvature problem*
+- **Title** · *Prescribed L<sub>p</sub> curvature problem*
 - **Authors** · Yingxiang Hu and Mohammad N. Ivaki
 - **Source** · *Advances in Mathematics* **442** (2024), 109566 · [DOI 10.1016/j.aim.2024.109566](https://doi.org/10.1016/j.aim.2024.109566)
 - **Copyright of the journal article** · © 2024 Yingxiang Hu and Mohammad N. Ivaki. Published by Elsevier Inc.
