@@ -91,7 +91,7 @@ In Theorem 3.3 (p. 10), “depending only on $n$ and $\alpha$” should not be t
 
 ### 3. The open set in the proof of Theorem 1.1
 
-On p. 11, the ball $\mathcal{O}$ is defined using the $C^5$ norm, whereas $\mathcal{B}=C^4_{\mathrm{even}}(\mathbb{S}^n)$. In the [Lean formalization](PrescribedLp/FourEmbedding.lean#L26), we take the [open ball](PrescribedLp/IndexFour.lean#L84-L90) $\mathcal{O}$ in the $C^4$ norm. Alternatively, one may take $\mathcal{B}=C^5_{\mathrm{even}}(\mathbb{S}^n)$ and retain the original definition of $\mathcal{O}$. In the latter case, the positive datum $f\in C^4_{\mathrm{even}}(\mathbb{S}^n)$ need not belong to $\mathcal{B}$.
+On p. 11, the ball $\mathcal{O}$ is defined using the $C^5$ norm, whereas $\mathcal{B}=C^4_{\mathrm{even}}(\mathbb{S}^n)$. In the [Lean formalization](PrescribedLp/FourEmbedding.lean#L26), we take the [open ball](PrescribedLp/IndexFour.lean#L84-L90) $\mathcal{O}$ in the $C^4$ norm. Alternatively, one may take $\mathcal{B}=C^5_{\mathrm{even}}(\mathbb{S}^n)$ and retain the original definition of $\mathcal{O}$. In either case, the degree argument requires only $C^4$ data. For $\ell=2,3$, the conclusion follows by [approximation](PrescribedLp/ApproximationLimit.lean#L22) in view of the uniform estimates in §2.
 
 ## Build and Verification
 
