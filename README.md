@@ -87,7 +87,7 @@ In Theorem 3.3 (p. 10), “depending only on $n$ and $\alpha$” should not be t
 
 ### 2. The open set in the proof of Theorem 1.1
 
-On p. 11 the $C^5$ ball has [empty interior](PrescribedLp/DegreeDomain.lean) in the even $C^4$ space, and $0$ is a boundary fixed point of $\varphi_0$. We [compute the degree](PrescribedLp/IndexFour.lean) on an open $C^4$ ball. By Theorem 2.5 all fixed points lie in the interior for sufficiently large radius. The conclusion of Theorem 1.1 is unchanged.
+On p. 11, we take the [open ball](PrescribedLp/IndexFour.lean#L84-L90) in the $C^4$ norm, consistently with the definition of $\mathcal{B}$. Alternatively, one may carry out the degree argument in $C^5_{\mathrm{even}}(\mathbb{S}^n)$.
 
 ## Build and Verification
 
