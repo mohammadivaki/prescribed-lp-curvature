@@ -72,12 +72,11 @@ theorem RadiusBounds.on_arc (hτ : RadiusBounds h L) (hp : ‖p‖ = 1)
     rw [de, deriv_comp_add_const, zero_add] at hbounds
     exact hbounds
 
-/-- Comparison with the cosine solution of the homogeneous equation on
-a geodesic segment of length at most `π`. -/
-theorem cosine_comparison {f : ℝ → ℝ} {a : ℝ}
+/-- The supporting inequality along an arc of length at most π, in either direction. -/
+theorem arc_support {f : ℝ → ℝ} {a : ℝ}
     (hreg : ContDiff ℝ 2 f) (hτ : ∀ t, deriv (deriv f) t + f t ∈ Icc 0 L)
-    (hd : deriv f 0 = 0) (ha : a ∈ Icc 0 π) :
-    f 0 * cos a ≤ f a := by
+    (ha : a ∈ Icc (-π) π) :
+    f 0 * cos a + deriv f 0 * sin a ≤ f a := by
   let w (t : ℝ) := f t * cos (a - t) + deriv f t * sin (a - t)
   let w' (t : ℝ) := (deriv (deriv f) t + f t) * sin (a-t)
   have hw (t : ℝ) : HasDerivAt w (w' t) t := by
@@ -87,20 +86,36 @@ theorem cosine_comparison {f : ℝ → ℝ} {a : ℝ}
     convert (hf.mul ht.cos).add (hf'.mul ht.sin) using 1
     dsimp [w']
     ring
-  have hbound (t : ℝ) (ht : t ∈ interior (Icc 0 a)) :
-      0 ≤ w' t := by
-    obtain ⟨hl, hr⟩ := interior_subset ht
-    have hs := sin_nonneg_of_nonneg_of_le_pi (sub_nonneg.mpr hr) (by linarith [ha.2])
-    exact mul_nonneg (hτ t).1 hs
   have hwa : w a = f a := by simp [w]
-  have hw0 : w 0 = f 0 * cos a := by simp [w, hd]
-  have ha0 := ha.1
-  have hm : MonotoneOn w (Icc 0 a) :=
-    monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc 0 a)
-      (fun t _ => (hw t).continuousAt.continuousWithinAt)
-      (fun t _ => (hw t).hasDerivWithinAt) hbound
-  simpa only [hw0, hwa] using
-    hm (left_mem_Icc.mpr ha0) (right_mem_Icc.mpr ha0) ha0
+  have hw0 : w 0 = f 0 * cos a + deriv f 0 * sin a := by simp [w]
+  rw [← hw0, ← hwa]
+  rcases le_total 0 a with ha0 | ha0
+  · have hm : MonotoneOn w (Icc 0 a) := by
+      refine monotoneOn_of_hasDerivWithinAt_nonneg (convex_Icc 0 a)
+        (fun t _ => (hw t).continuousAt.continuousWithinAt)
+        (fun t _ => (hw t).hasDerivWithinAt) ?_
+      intro t ht
+      obtain ⟨hl,hr⟩ := interior_subset ht
+      exact mul_nonneg (hτ t).1
+        (sin_nonneg_of_nonneg_of_le_pi (sub_nonneg.mpr hr) (by linarith [ha.2]))
+    exact hm (left_mem_Icc.mpr ha0) (right_mem_Icc.mpr ha0) ha0
+  · have hm : AntitoneOn w (Icc a 0) := by
+      refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc a 0)
+        (fun t _ => (hw t).continuousAt.continuousWithinAt)
+        (fun t _ => (hw t).hasDerivWithinAt) ?_
+      intro t ht
+      obtain ⟨hl,hr⟩ := interior_subset ht
+      exact mul_nonpos_of_nonneg_of_nonpos (hτ t).1
+        (sin_nonpos_of_nonpos_of_neg_pi_le (sub_nonpos.mpr hl) (by linarith [ha.1]))
+    exact hm (left_mem_Icc.mpr ha0) (right_mem_Icc.mpr ha0) ha0
+
+/-- At a maximum the derivative term vanishes. -/
+theorem cosine_comparison {f : ℝ → ℝ} {a : ℝ}
+    (hreg : ContDiff ℝ 2 f) (hτ : ∀ t, deriv (deriv f) t + f t ∈ Icc 0 L)
+    (hd : deriv f 0 = 0) (ha : a ∈ Icc 0 π) :
+    f 0 * cos a ≤ f a := by
+  simpa only [hd,zero_mul,add_zero] using
+    arc_support hreg hτ (a:=a) ⟨(neg_nonpos.mpr pi_pos.le).trans ha.1,ha.2⟩
 
 /-- The orthogonal projection of a unit vector onto the tangent plane. -/
 theorem tangent_projection {u : E} (hp : ‖p‖ = 1) (hu : ‖u‖ = 1) :

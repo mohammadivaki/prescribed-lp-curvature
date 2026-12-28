@@ -2,22 +2,23 @@ import PrescribedLp.EllipseRadius
 
 /-! # Lemma 2.1 of Hu and Ivaki
 
-The semiaxis in the direction of maximum support has length R/(2√(n+1)).
-The other semiaxis has length between r/2 and r. For R ≤ 2r√(n+1)
-the bound follows directly from r ≤ L at a minimum of the support function.
+Take p in the direction of minimum support and e perpendicular to p.
+In the projection onto their plane the midpoint argument places
+(±R/(2√(n+1)),0) in the interior. The horizontal semiaxis of the
+touching ellipse is R/(4√(n+1)). The curvature estimate on p. 4
+is quadratic in this semiaxis.
 -/
 open Set Filter Topology Metric Real
 open scoped RealInnerProductSpace ContDiff
 noncomputable section
 namespace PrescribedLp.ChouWang
 
-variable {n : ℕ} {h : Ambient n → ℝ} {p q x v : Ambient n}
-  {A B L : ℝ}
+variable {n : ℕ} {h : Ambient n → ℝ} {p q : Ambient n} {L : ℝ}
 
 set_option maxHeartbeats 580000
 
-/-- The constant at the end of the proof on p. 4. -/
-def constant (n : ℕ) : ℝ := 32 * (n + 1 : ℝ) / √27
+/-- Four times the constant at the end of the proof on p. 4. -/
+def constant (n : ℕ) : ℝ := 128 * (n + 1 : ℝ) / √27
 
 theorem constant_pos (n : ℕ) : 0 < constant n := by unfold constant; positivity
 
@@ -25,38 +26,46 @@ theorem lemma_2_1 (hτ : RadiusBounds h L) (hh : ∀ x, ‖x‖ = 1 → Continuo
     (he : SymmetricData h) (hp : ‖p‖ = 1) (hq : ‖q‖ = 1) (hr : 0 < h p)
     (hm : ∀ x, ‖x‖ = 1 → h p ≤ h x) (hM : ∀ x, ‖x‖ = 1 → h x ≤ h q) :
     h q / h p ≤ √(n + 1 : ℝ) ∨ h q ^ 2 / h p ≤ constant n * L := by
-  by_cases hs : h q = h p
-  · left
-    rw [hs,div_self hr.ne',Real.one_le_sqrt]
-    exact le_add_of_nonneg_left (Nat.cast_nonneg _)
+  rcases le_or_gt (h q / h p) (√(n + 1 : ℝ)) with hsmall | hbig
+  · exact Or.inl hsmall
   right
-  have hn : q ≠ p := fun e => hs (congrArg _ e)
-  have ho : q ≠ -p := fun e => hs ((congrArg h e).trans (he p hp))
-  obtain ⟨v,hv,hpv⟩ := unit_tangent_of_ne hp hq hn ho
-  have ht := unit_tangent_of_ne hq hp hn.symm (fun e => ho (by rw [e,neg_neg]))
-  have hL : h p ≤ L := by
-    have hu := hτ p v hp hv hpv
-    exact (le_add_of_nonneg_left (second_deriv_nonneg_at_min hp hv hpv hm hu.1)).trans hu.2.2
-  have hL0 := hr.trans_le hL
-  let A := h q ^ 2 / (4*(n + 1 : ℝ))
-  have hA : 0 ≤ A := by unfold A; positivity
-  have eq : 4*A*(n + 1 : ℝ) = h q ^ 2 := by unfold A; field_simp
-  have hc : √27 * A ≤ 8*h p*L := by
-    rcases le_or_gt A (h p ^ 2) with ha | ha
-    · have h8 : √27 ≤ 8 := by
-        apply Real.sqrt_le_iff.mpr
-        norm_num
-      linarith only [mul_le_mul_of_nonneg_right h8 hA,ha,mul_le_mul_of_nonneg_left hL hr.le]
-    have hl (x : Ambient n) (hx : ‖x‖ = 1) : 4*A*⟪q,x⟫^2 ≤ h x^2 := by
-      have hh' : 4*A ≤ h q ^ 2 := by linarith only [eq,mul_nonneg hA (Nat.cast_nonneg (α:=ℝ) n)]
-      exact (mul_le_mul_of_nonneg_right hh' (sq_nonneg _)).trans (axis_bound hτ he hq ht hM hx)
-    obtain ⟨B,hB,x,hx,heq,hmin⟩ := contact hh hp hr hm ha hl
-    have hB0 : 0 < B := lt_of_lt_of_le (by positivity) hB.1
-    obtain ⟨htouch,hangle⟩ := ellipse_at_contact hτ hx hq (hr.trans_le (hm _ hx))
-      hB0 (hB.2.trans_lt ha) (hl x hx) heq hmin
-    exact radius_constant hB0 hB.2 hr hL0.le hangle htouch
+  obtain ⟨e,he₁,hep,ha⟩ := projection_direction hτ he hp hq hr hM hbig
+  obtain ⟨b,hb,hpt⟩ := support_point hτ he he₁ hp hep
+  let f := h ∘ arc e p
+  have hf (t : ℝ) : h p ≤ f t := hm _ (norm_arc he₁ hp hep t)
+  have hc : Continuous f := continuous_iff_continuousAt.mpr fun t =>
+    (hh _ (norm_arc he₁ hp hep t)).comp (contDiff_arc (m:=2) e p).continuous.continuousAt
+  have hsym (t : ℝ) : f (t+π) = f t := by
+    have hu : arc e p (t+π) = -arc e p t := by
+      simp only [arc,cos_add_pi,sin_add_pi,neg_smul,neg_add]
+    exact (congrArg h hu).trans (he _ (norm_arc he₁ hp hep t))
+  have hper : Function.Periodic f (2*π) := by
+    intro t
+    rw [two_mul,← add_assoc,hsym,hsym]
+  have hv : f (π/2) = h p := by simp [f,arc]
+  let d := h q / √(n + 1 : ℝ) / 2
+  have hR : 0 < h q := hr.trans_le (hM p hp)
+  have hd : 0 < d := by unfold d; positivity
+  have haxis := projection_axis hr hf hsym hpt hb hd (by unfold d; linarith only [ha])
+  obtain ⟨hx,hinit⟩ := initial_ellipse hr hf hd haxis
+  obtain ⟨B,hB,t,heq,hmin⟩ := contact hc hper hr hv hinit
+  have hB0 : 0 < B := lt_of_lt_of_le (by positivity) hB.1
+  have ht : 4*(d/2)^2*cos t^2 ≤ f t^2 := by
+    have hm' := pow_le_pow_left₀ (by positivity) (hx t) 2
+    rw [mul_pow,sq_abs] at hm'
+    linarith only [hm']
+  obtain ⟨hdiff,hbound⟩ := hτ.on_arc he₁ hp hep
+  obtain ⟨htouch,hangle⟩ := ellipse_at_contact hdiff (hbound t).2 (hr.trans_le (hf t))
+    hB0 ht heq hmin
+  have hL : 0 ≤ L := (hbound t).1.trans (hbound t).2
+  have hcurv := radius_constant hB0 hB.2 hr hL hangle htouch
+  have eq : 16*(d/2)^2*(n + 1 : ℝ) = h q^2 := by
+    unfold d
+    rw [div_pow,div_pow,div_pow,sq_sqrt (by positivity)]
+    field_simp
+    ring
   rw [constant,div_le_iff₀ hr,div_mul_eq_mul_div,div_mul_eq_mul_div,le_div_iff₀ (by positivity)]
   rw [← eq]
-  linarith only [mul_le_mul_of_nonneg_right hc (by positivity : 0 ≤ (n + 1 : ℝ))]
+  linarith only [mul_le_mul_of_nonneg_right hcurv (by positivity : 0 ≤ (n + 1 : ℝ))]
 
 end PrescribedLp.ChouWang

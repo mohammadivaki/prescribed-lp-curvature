@@ -2,17 +2,18 @@ import PrescribedLp.EllipseVariation
 
 /-! # The radius of the touching ellipse
 
-At a contact normal x, let X = h(x). The ellipse with squared semiaxes
-A and B has radius of curvature AB/X³. Its point of contact satisfies
-cos² θ = A⟪q,x⟫²/X² ≤ 1/4 and X² sin² θ ≤ B.
+Let t be the angle of the contact normal and θ the parameter of the
+point of contact. The ellipse with squared semiaxes A and B has
+support X = f(t) and radius of curvature AB/X³ at this normal.
+The supporting line bounds the horizontal points (±2√A,0) of P.
+Thus cos² θ = A cos² t / X² ≤ 1/4 and sin² θ = B sin² t / X² ≥ 3/4.
 -/
 open Set Filter Topology Metric Real
 open scoped RealInnerProductSpace ContDiff
 noncomputable section
 namespace PrescribedLp.ChouWang
 
-variable {n : ℕ} {h : Ambient n → ℝ} {p q x v : Ambient n}
-  {A B L : ℝ}
+variable {A B L : ℝ}
 
 set_option maxHeartbeats 580000
 
@@ -29,29 +30,34 @@ theorem ellipse_radius {c d X Y Z : ℝ} (hX : 0 < X)
     _ ≤ X^2 * (X*L) := mul_le_mul_of_nonneg_left hc (sq_nonneg _)
     _ = _ := by ring
 
-theorem ellipse_angle {X c : ℝ} (hB : 0 < B) (hA : B < A)
-    (he : B + (A-B)*c^2 = X^2) (ha : 4*A*c^2 ≤ X^2) :
-    c^2 < 1 ∧ 3*X^2 ≤ 4*B := by
-  have hc : 0 ≤ B*c^2 := mul_nonneg hB.le (sq_nonneg _)
-  have ht : 3*X^2 ≤ 4*B := by linarith
-  refine ⟨?_,ht⟩
-  by_contra! h
-  linarith only [ha,hA,hB,ht,mul_le_mul_of_nonneg_left h (hB.trans hA).le]
+/-- The tangent comparison on p. 4, expressed in the normal direction t. -/
+theorem ellipse_angle {X t : ℝ} (hX : 0 < X)
+    (he : B + (A-B)*cos t^2 = X^2) (ha : 4*A*cos t^2 ≤ X^2) :
+    3/4 ≤ B * sin t^2 / X^2 := by
+  apply (le_div_iff₀ (sq_pos_of_pos hX)).mpr
+  linarith only [he,ha,congrArg (fun z => B*z) (cos_sq_add_sin_sq t)]
 
-theorem ellipse_at_contact (hτ : RadiusBounds h L) (hx : ‖x‖ = 1) (hq : ‖q‖ = 1)
-    (hX : 0 < h x) (hB : 0 < B) (hA : B < A) (ha : 4*A*⟪q,x⟫^2 ≤ h x^2)
-    (htouch : ellipse q A B x = h x^2) (hmin : ∀ y, ‖y‖ = 1 → ellipse q A B y ≤ h y^2) :
-    A*B ≤ h x^3 * L ∧ 3*h x^2 ≤ 4*B := by
-  obtain ⟨hc,hs⟩ := ellipse_angle hB hA htouch ha
-  obtain ⟨v,hv,hxv,hunit⟩ := ellipse_plane hx hq hc
-  have hcircle (t : ℝ) :
-      B + (A-B)*(cos t*⟪q,x⟫ + sin t*⟪q,v⟫)^2 ≤ (h ∘ arc x v) t ^2 := by
-    simpa only [ellipse,arc,inner_add_right,real_inner_smul_right,Function.comp_apply]
-      using hmin _ (norm_arc hx hv hxv t)
-  obtain ⟨h₁,h₂⟩ := ellipse_variation (hτ.on_arc hx hv hxv).1 hcircle
-    (by simpa only [ellipse,Function.comp_apply,arc_zero] using htouch)
-  simp only [Function.comp_apply,arc_zero] at h₁ h₂
-  exact ⟨ellipse_radius hX hunit htouch h₁ h₂ (hτ x v hx hv hxv).2.2,hs⟩
+/-- Compare the two support functions in the fixed projection plane. -/
+theorem ellipse_at_contact {f : ℝ → ℝ} {t : ℝ} (hf : ContDiff ℝ 2 f)
+    (hL : deriv (deriv f) t + f t ≤ L) (hX : 0 < f t) (hB : 0 < B)
+    (ha : 4*A*cos t^2 ≤ f t^2) (htouch : B + (A-B)*cos t^2 = f t^2)
+    (hmin : ∀ u, B + (A-B)*cos u^2 ≤ f u^2) :
+    A*B ≤ f t^3 * L ∧ 3*f t^2 ≤ 4*B := by
+  have hs := (le_div_iff₀ (sq_pos_of_pos hX)).mp (ellipse_angle hX htouch ha)
+  have hc : 3*f t^2 ≤ 4*B := by
+    have hu : sin t^2 ≤ 1 := by linarith only [cos_sq_add_sin_sq t,sq_nonneg (cos t)]
+    linarith only [hs,mul_le_mul_of_nonneg_left hu hB.le]
+  let g (u : ℝ) := f (u+t)
+  have hg : ContDiff ℝ 2 g := hf.comp (contDiff_id.add contDiff_const)
+  have hcircle (u : ℝ) : B + (A-B)*(cos u*cos t + sin u*(-sin t))^2 ≤ g u^2 := by
+    simpa only [g,cos_add,sub_eq_add_neg,mul_neg] using hmin (u+t)
+  obtain ⟨h₁,h₂⟩ := ellipse_variation hg hcircle (by simpa only [g,zero_add] using htouch)
+  have hd : deriv g = fun u => deriv f (u+t) := funext (deriv_comp_add_const f t)
+  rw [hd,deriv_comp_add_const,zero_add] at h₂
+  rw [hd] at h₁
+  simp only [g,zero_add] at h₁ h₂
+  have hunit : cos t^2 + (-sin t)^2 = 1 := by rw [neg_sq,cos_sq_add_sin_sq]
+  exact ⟨ellipse_radius hX hunit htouch h₁ h₂ hL,hc⟩
 
 theorem radius_constant {r X : ℝ} (hB : 0 < B) (hb : B ≤ r^2) (hr : 0 < r)
     (hL : 0 ≤ L) (hc : 3*X^2 ≤ 4*B) (ht : A*B ≤ X^3*L) :

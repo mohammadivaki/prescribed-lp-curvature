@@ -11,8 +11,7 @@ open scoped RealInnerProductSpace ContDiff
 noncomputable section
 namespace PrescribedLp.ChouWang
 
-variable {n : ℕ} {h : Ambient n → ℝ} {p q x v : Ambient n}
-  {A B L : ℝ}
+variable {A B : ℝ}
 
 set_option maxHeartbeats 580000
 
@@ -51,29 +50,5 @@ theorem ellipse_variation {f : ℝ → ℝ} {c d : ℝ} (hf : ContDiff ℝ 2 f)
   rw [show deriv P = D from funext (fun t => (hd t).deriv),hD.deriv] at h₂
   simp [D,g,j] at h₁ h₂
   constructor <;> linarith only [h₁,h₂]
-
-theorem ellipse_plane (hx : ‖x‖ = 1) (hq : ‖q‖ = 1) (hc : ⟪q,x⟫^2 < 1) :
-    ∃ v, ‖v‖ = 1 ∧ ⟪x,v⟫ = 0 ∧ ⟪q,x⟫^2 + ⟪q,v⟫^2 = 1 := by
-  let w := q - ⟪x,q⟫ • x
-  obtain ⟨hw,hw2⟩ := tangent_projection hx hq
-  have he : ‖w‖ ^ 2 = 1 - ⟪q,x⟫^2 := by rw [real_inner_comm x q]; exact hw2
-  have hw0 : w ≠ 0 := by
-    intro hz
-    rw [hz,norm_zero] at he
-    linarith
-  let v := ‖w‖⁻¹ • w
-  have hv : ‖v‖ = 1 := norm_smul_inv_norm (𝕜 := ℝ) hw0
-  have hxv : ⟪x,v⟫ = 0 := by
-    unfold v
-    rw [real_inner_smul_right,show ⟪x,w⟫ = 0 from hw,mul_zero]
-  have hqv : ⟪q,v⟫ = ‖w‖ := by
-    have eq : q = ⟪x,q⟫ • x + ‖w‖ • v := by
-      unfold v
-      rw [smul_inv_smul₀ (norm_ne_zero_iff.mpr hw0),add_sub_cancel]
-    conv_lhs => lhs; rw [eq]
-    rw [inner_add_left,real_inner_smul_left,real_inner_smul_left,hxv,
-      real_inner_self_eq_norm_sq,hv]
-    ring
-  exact ⟨v,hv,hxv,by rw [hqv,he]; ring⟩
 
 end PrescribedLp.ChouWang

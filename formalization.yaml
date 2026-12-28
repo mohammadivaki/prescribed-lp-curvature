@@ -16,9 +16,9 @@ formalization:
   tauceti_rev: "8da081f38942c3b2b4930ac863f772106d6ef9d8"
   mathlib_rev: "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
   library: "PrescribedLp"
-  library_modules: 263
-  source_lines: 25522
-  theorem_declarations: 2717
+  library_modules: 264
+  source_lines: 25727
+  theorem_declarations: 2714
   main_proofs_traced: 57
   sorry_count: 0
   admit_count: 0

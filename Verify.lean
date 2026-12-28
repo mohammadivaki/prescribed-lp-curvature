@@ -104,7 +104,14 @@ private def proofPaths : List (Name × List Name) := [
     `PrescribedLp.annulus_selection,
     `PrescribedLp.prescribed_limit]),
   (`PrescribedLp.ChouWang.lemma_2_1, [
+    `PrescribedLp.ChouWang.projection_direction,
+    `PrescribedLp.ChouWang.support_point,
+    `PrescribedLp.ChouWang.projection_midpoint,
+    `PrescribedLp.ChouWang.projection_axis,
+    `PrescribedLp.ChouWang.rectangle_in_hull,
+    `PrescribedLp.ChouWang.initial_ellipse,
     `PrescribedLp.ChouWang.contact,
+    `PrescribedLp.ChouWang.ellipse_angle,
     `PrescribedLp.ChouWang.ellipse_at_contact,
     `PrescribedLp.ChouWang.radius_constant]),
   (`PrescribedLp.lemma_2_2, [
@@ -506,6 +513,11 @@ example (hk₀ : 1 ≤ k) (hk : k < n) (hp : 1 < p) (hpk : p < k + 1)
     exact ⟨x,N,e,κ,hx,hN.1,hN.2.1,hN.2.2.1,hκ,heig N hdiff hN.2.2.1,heq⟩
 
 end Journal
+
+-- Halving the horizontal semiaxis multiplies the constant on p. 4 by four.
+example (n : ℕ) : ChouWang.constant n = 4 * (32 * (n + 1 : ℝ) / Real.sqrt 27) := by
+  unfold ChouWang.constant
+  ring
 
 #print axioms theorem_1_1
 #print axioms theorem_1_1_boundary
