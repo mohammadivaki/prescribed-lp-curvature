@@ -1,0 +1,22 @@
+name = "prescribed_lp_curvature"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["PrescribedLp"]
+platformIndependent = true
+enableArtifactCache = true
+restoreAllArtifacts = true
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "PaperLib"
+git = "https://github.com/google-deepmind/formal-papers.git"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "PrescribedLp"
+allowNonModules = true

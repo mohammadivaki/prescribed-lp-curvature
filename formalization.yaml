@@ -1,0 +1,152 @@
+paper:
+  title: "Prescribed Lp curvature problem"
+  authors:
+    - "Yingxiang Hu"
+    - "Mohammad N. Ivaki"
+  journal: "Advances in Mathematics"
+  volume: 442
+  article_number: "109566"
+  year: 2024
+  doi: "10.1016/j.aim.2024.109566"
+  version_formalized: "Journal article (2024), 15 pages"
+
+formalization:
+  lean_version: "leanprover/lean4:v4.37.0"
+  paperlib_rev: "7f25530861ff70bbdf0eaaf1e2710275dd63c378"
+  tauceti_rev: "8da081f38942c3b2b4930ac863f772106d6ef9d8"
+  mathlib_rev: "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+  library: "PrescribedLp"
+  library_modules: 263
+  source_lines: 25522
+  theorem_declarations: 2717
+  main_proofs_traced: 57
+  sorry_count: 0
+  admit_count: 0
+  custom_axioms: []
+  axioms_used:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  verification_command: "lake build PrescribedLp && lake env lean Verify.lean"
+
+results:
+  - paper_ref: "Theorem quoted on p. 2 (Guan and Guan), additional proof"
+    declarations:
+      - "PrescribedLp.guan_guan"
+    file: "PrescribedLp/GuanEnd.lean"
+  - paper_ref: "Theorem 1.1"
+    declarations:
+      - "PrescribedLp.theorem_1_1"
+      - "PrescribedLp.theorem_1_1_smooth"
+    file: "PrescribedLp/Existence.lean"
+  - paper_ref: "Theorem 1.1, pointwise boundary statement"
+    declarations:
+      - "PrescribedLp.theorem_1_1_boundary"
+    file: "PrescribedLp/Boundary.lean"
+  - paper_ref: "(1.1) and (2.1)"
+    declarations:
+      - "PrescribedLp.eq_1_1_iff_2_1"
+    file: "PrescribedLp/Elementary.lean"
+  - paper_ref: "Even Lp Christoffel–Minkowski estimate, p. 3"
+    declarations:
+      - "PrescribedLp.christoffel_minkowski_estimate"
+    file: "PrescribedLp/ChristoffelMinkowski.lean"
+  - paper_ref: "Lemma 2.1"
+    declarations:
+      - "PrescribedLp.lemma_2_1"
+    file: "PrescribedLp/LargestRadius.lean"
+  - paper_ref: "(2.2) and (2.3)"
+    declarations:
+      - "PrescribedLp.eq_2_2"
+      - "PrescribedLp.eq_2_3"
+    file: "PrescribedLp/Extrema.lean"
+  - paper_ref: "Lemma 2.2"
+    declarations:
+      - "PrescribedLp.lemma_2_2"
+    file: "PrescribedLp/SphereEstimates.lean"
+  - paper_ref: "Proposition 2.3"
+    declarations:
+      - "PrescribedLp.proposition_2_3"
+    file: "PrescribedLp/SphereEstimates.lean"
+  - paper_ref: "Remark 2.4"
+    declarations:
+      - "PrescribedLp.remark_2_4"
+    file: "PrescribedLp/Remark24.lean"
+  - paper_ref: "Theorem 2.5"
+    declarations:
+      - "PrescribedLp.theorem_2_5"
+    file: "PrescribedLp/Theorem25.lean"
+  - paper_ref: "(3.1), constant data"
+    declarations:
+      - "PrescribedLp.eq_3_1_constant"
+    file: "PrescribedLp/Equation31.lean"
+  - paper_ref: "(3.2), normalization"
+    declarations:
+      - "PrescribedLp.prescribed_iff_auxiliary"
+    file: "PrescribedLp/Normalization.lean"
+  - paper_ref: "(3.2), normalized quotient on the sphere and equivalence at a fixed point"
+    declarations:
+      - "PrescribedLp.normalizedElem_one"
+      - "PrescribedLp.speed_eq_quotient"
+      - "PrescribedLp.eq_3_2_iff"
+      - "PrescribedLp.eq_3_2_iff_prescribed"
+    file: "PrescribedLp/Equation32.lean"
+  - paper_ref: "Theorem 3.3, solution and uniform bound on the sphere"
+    declarations:
+      - "PrescribedLp.theorem_3_3_sphere"
+      - "PrescribedLp.theorem_3_3_sphere_uniform"
+    file: "PrescribedLp/Equation32.lean"
+  - paper_ref: "Proposition 3.1 and Corollary 3.2"
+    declarations:
+      - "PrescribedLp.proposition_3_1_corollary_3_2"
+    file: "PrescribedLp/Theorem33.lean"
+  - paper_ref: "Theorem 3.3, existence and uniqueness"
+    declarations:
+      - "PrescribedLp.theorem_3_3"
+    file: "PrescribedLp/AuxiliaryTheorem.lean"
+  - paper_ref: "Theorem 3.3, bound with dependence on the data"
+    declarations:
+      - "PrescribedLp.theorem_3_3_uniform"
+    file: "PrescribedLp/Theorem33.lean"
+  - paper_ref: "Theorem 3.3, counterexample to the data-independent bound"
+    declarations:
+      - "PrescribedLp.theorem_3_3_counterexample"
+    file: "PrescribedLp/AuxiliaryDependence.lean"
+  - paper_ref: "(3.3), continuation on the full interval"
+    declarations:
+      - "PrescribedLp.eq_3_3_interval"
+      - "PrescribedLp.eq_3_3_all"
+    file: "PrescribedLp/HighContinuation.lean"
+  - paper_ref: "Linearization of (3.3), pp. 10–11"
+    declarations:
+      - "PrescribedLp.Spherical.linearized_3_3"
+    file: "PrescribedLp/Fredholm.lean"
+  - paper_ref: "Degree domain, p. 11"
+    declarations:
+      - "PrescribedLp.Spherical.fifthBall_not_open"
+      - "PrescribedLp.Spherical.Problem.initial_on_frontier"
+    file: "PrescribedLp/DegreeDomain.lean"
+  - paper_ref: "Compactness and fixed point bounds, p. 11"
+    declarations:
+      - "PrescribedLp.Spherical.Problem.phi_compact"
+      - "PrescribedLp.Spherical.Problem.bound"
+    file: "PrescribedLp/PhiEstimates.lean"
+  - paper_ref: "(3.4)"
+    declarations:
+      - "PrescribedLp.Spherical.Problem.tilde_linearization"
+      - "PrescribedLp.Spherical.Problem.tilde_eq_3_4"
+    file: "PrescribedLp/Equation34.lean"
+  - paper_ref: "Resolvent, p. 12"
+    declarations:
+      - "PrescribedLp.Spherical.Problem.tilde_resolvent"
+    file: "PrescribedLp/Resolvent.lean"
+  - paper_ref: "Spectrum and Leray–Schauder degree, pp. 11–12"
+    declarations:
+      - "PrescribedLp.Spherical.Problem.tilde_spectrum"
+      - "PrescribedLp.Spherical.Problem.conjugate_degree"
+      - "PrescribedLp.Spherical.Problem.degree_four"
+    file: "PrescribedLp/IndexFour.lean"
+  - paper_ref: "Theorem 1.1, smooth approximation for finite regularity"
+    declarations:
+      - "PrescribedLp.existence_by_approximation"
+    file: "PrescribedLp/ApproximationLimit.lean"
