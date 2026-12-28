@@ -83,9 +83,7 @@ The declarations below belong to the namespace `PrescribedLp`.
 
 ### 1. The constant in Lemma 2.1
 
-On p. 3, the inclusion $(\pm R/\sqrt{n+1},0)\in P$ does not follow from origin symmetry. Let $(a,b)\in P$ with $a=s(e_1)>R/\sqrt{n+1}$. Since $P$ contains the disk of radius $r$ centered at the origin and $|b|\leq r$, we have $(0,-b)\in P$. By convexity, the [midpoint](PrescribedLp/EllipseContact.lean#L44-L59) $(a/2,0)$ belongs to $P$. Hence, the points $(\pm R/(2\sqrt{n+1}),0)$ lie in the interior of $P$.
-
-Continuing the proof as on p. 4 with horizontal semiaxis $R/(4\sqrt{n+1})$, we obtain the [constant](PrescribedLp/Lemma21.lean#L20-L21) $C_n=128(n+1)/\sqrt{27}$, four times the printed value.
+On p. 3, the inclusion $(\pm R/\sqrt{n+1},0)\in P$ does not follow from origin symmetry. Let $(a,b)\in P$ with $a=s(e_1)>R/\sqrt{n+1}$. Since $P$ contains the disk of radius $r$ centered at the origin and $|b|\leq r$, we have $(0,-b)\in P$. By convexity, the [midpoint](PrescribedLp/EllipseContact.lean#L44-L59) $(a/2,0)$ belongs to $P$. Hence, the points $(\pm R/(2\sqrt{n+1}),0)$ lie in the interior of $P$. Continuing the proof as on p. 4 with horizontal semiaxis $R/(4\sqrt{n+1})$, we obtain the [constant](PrescribedLp/Lemma21.lean#L20-L21) $C_n=128(n+1)/\sqrt{27}$, four times the printed value.
 
 ### 2. The constant in Theorem 3.3
 
