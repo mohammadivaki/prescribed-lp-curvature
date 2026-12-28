@@ -14,7 +14,7 @@ Lean 4 (`v4.37.0`) formalization of *Prescribed L<sub>p</sub> curvature problem*
 - **Copyright of the journal article** · © 2024 Yingxiang Hu and Mohammad N. Ivaki. Published by Elsevier Inc.
 - **Source paper license** · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - **Disclaimer of warranties** · [Section 5 of CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode.en#s5) applies to the material distributed under that license.
-- **Adaptation** · The Lean proofs and this guide were prepared with AI assistance. The [source correspondence](#source-correspondence) describes the proofs. The [formalization notes](#formalization-notes) clarify the dependence of the constant in Theorem 3.3, the choice of the open set in §3 and the correction to the proof of Lemma 2.1.
+- **Adaptation** · The Lean proofs and this guide were prepared with AI assistance. The [source correspondence](#source-correspondence) describes the proofs. The [formalization notes](#formalization-notes) explain the correction to the proof of Lemma 2.1, the dependence of the constant in Theorem 3.3 and the choice of the open set in §3.
 - **Formalization license** · The repository specifies no separate license for the original Lean code. The PaperLib and TauCeti adaptations are under the [Apache License 2.0](LICENSES/Apache-2.0.txt).
 
 <details>
@@ -58,7 +58,7 @@ The declarations below belong to the namespace `PrescribedLp`.
 <summary>§2 · The a priori estimates, pp. 3–8</summary>
 
 - [(2.1)](PrescribedLp/Elementary.lean), [(2.2) and (2.3)](PrescribedLp/Extrema.lean) · `eq_1_1_iff_2_1` follows from $S_k=\sigma_{n-k}/\sigma_n$. We [recover the hypersurface](PrescribedLp/Round.lean) from the gradient of the homogeneous extension of $s$ of degree one.
-- [Lemma 2.1](PrescribedLp/LargestRadius.lean) · In `lemma_2_1`, we [project](PrescribedLp/Projection.lean) onto the $x_1x_2$-plane, fix the horizontal semiaxis at $R/(4\sqrt{n+1})$ and increase the vertical semiaxis from $r/4$ until [first contact](PrescribedLp/EllipseContact.lean#L120). The [tangent comparison](PrescribedLp/EllipseRadius.lean#L34-L38) yields $\sin^2\theta\geq 3/4$. See [Note 3](#3-the-constant-in-lemma-21).
+- [Lemma 2.1](PrescribedLp/LargestRadius.lean) · In `lemma_2_1`, we [project](PrescribedLp/Projection.lean) onto the $x_1x_2$-plane, fix the horizontal semiaxis at $R/(4\sqrt{n+1})$ and increase the vertical semiaxis from $r/4$ until [first contact](PrescribedLp/EllipseContact.lean#L120). The [tangent comparison](PrescribedLp/EllipseRadius.lean#L34-L38) yields $\sin^2\theta\geq 3/4$. See [Note 1](#1-the-constant-in-lemma-21).
 - [Lemma 2.2](PrescribedLp/SphereEstimates.lean#L19) · For $0<\gamma<2(p-1)/k$, `lemma_2_2` holds with the same constant in every dimension $n>k$. Put $a=p-1-k\gamma/2>0$. For sufficiently large $\beta$, the quadratic $at^2+st(\log f)_1$ is increasing for $t\geq s\sqrt{\beta/2}$. Thus we may substitute the lower bound for $s_1$ on p. 6. In Lean we apply [Young’s inequality](PrescribedLp/Gradient.lean#L118-L143) to $ss_1(\log f)_1$.
 - [Proposition 2.3](PrescribedLp/SphereEstimates.lean) · In the [trace estimate](PrescribedLp/TraceEstimate.lean) we take $\gamma=(p-1)/k<1$ to bound $s^{\gamma-1}$ by $r^{\gamma-1}$, where $r=\min s$. The [Newton–Maclaurin inequality](PrescribedLp/Maclaurin.lean) yields the lower bound on the principal radii.
 - [Remark 2.4](PrescribedLp/Remark24.lean) · `remark_2_4` proves the support function and $C^2$ bounds for normalized, positive, symmetric, concave functions homogeneous of degree one. The [application on p. 3](PrescribedLp/ChristoffelMinkowski.lean) concerns the even $L_p$ Christoffel–Minkowski problem.
@@ -81,19 +81,19 @@ The declarations below belong to the namespace `PrescribedLp`.
 
 ## Formalization Notes
 
-### 1. The constant in Theorem 3.3
+### 1. The constant in Lemma 2.1
+
+On p. 3, the inclusion $(\pm R/\sqrt{n+1},0)\in P$ does not follow from origin symmetry. Let $(a,b)\in P$ with $a=s(e_1)>R/\sqrt{n+1}$. Since $P$ contains the disk of radius $r$ centered at the origin and $|b|\leq r$, we have $(0,-b)\in P$. By convexity, the [midpoint](PrescribedLp/EllipseContact.lean#L44-L59) $(a/2,0)$ belongs to $P$. Hence, the points $(\pm R/(2\sqrt{n+1}),0)$ lie in the interior of $P$.
+
+We follow Lemma 1.2.1 of M. N. Ivaki, *Existence and uniqueness of solutions to curvature problems*, Habilitationsschrift, TU Wien (2024), p. 3. Halving the horizontal semiaxis yields the [constant](PrescribedLp/Lemma21.lean#L20-L21) $C_n=128(n+1)/\sqrt{27}$, four times the value on p. 4 of the article.
+
+### 2. The constant in Theorem 3.3
 
 In Theorem 3.3 (p. 10), “depending only on $n$ and $\alpha$” should not be taken literally. For $v=1$ and $f=a^{-q}$ in (3.2), the [unique solution](PrescribedLp/AuxiliaryDependence.lean) is $s=a$ for every $a>0$. In (3.3) the [estimate](PrescribedLp/Equation32.lean#L156) is uniform in $t$ since $v_t$ and $f_t$ have uniform positive lower bounds and uniform $C^4$ bounds.
 
-### 2. The open set in the proof of Theorem 1.1
+### 3. The open set in the proof of Theorem 1.1
 
 On p. 11, we take the open ball $\mathcal{O}$ in the $C^4$ norm, consistently with the [definition](PrescribedLp/FourEmbedding.lean#L26) of $\mathcal{B}$. Alternatively, one may carry out the degree argument in $C^5_{\mathrm{even}}(\mathbb{S}^n)$.
-
-### 3. The constant in Lemma 2.1
-
-On p. 3, the inclusion $(\pm R/\sqrt{n+1},0)\in P$ does not follow from origin symmetry. Let $(a,b)\in P$ with $a=s(e_1)>R/\sqrt{n+1}$. Since $P$ contains the disk of radius $r$ centered at the origin and $|b|\leq r$, we have $(0,-b)\in P$. By convexity, the [midpoint](PrescribedLp/EllipseContact.lean#L44-L59) $(a/2,0)$ belongs to $P$. Hence, $(\pm R/(2\sqrt{n+1}),0)\in\operatorname{int}P$.
-
-We follow Lemma 1.2.1 of M. N. Ivaki, *Existence and uniqueness of solutions to curvature problems*, Habilitationsschrift, TU Wien (2024), p. 3. Halving the horizontal semiaxis yields the [constant](PrescribedLp/Lemma21.lean#L20-L21) $C_n=128(n+1)/\sqrt{27}$, four times the value on p. 4 of the article.
 
 ## Build and Verification
 
