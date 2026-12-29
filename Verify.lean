@@ -39,21 +39,31 @@ run_cmd do
       throwError "Imported project module {m} has no corresponding source"
   let mut decls : Nat := 0
   let mut thms : Nat := 0
+  let mut used : NameSet := {}
   for m in modules do
     let some i := env.getModuleIdx? m | throwError "Source module {m} was not imported"
     for ci in env.header.moduleData[i.toNat]!.constants do
       let n := ci.name
       if let .axiomInfo _ := ci then throwError "Project axiom {n}"
       if ci.isUnsafe then throwError "Unsafe declaration {n}"
+      -- Lean compiles a total recursive definition to a partial runtime implementation.
+      -- Check the original and audit the axiom dependencies of both declarations.
+      if ci.isPartial then
+        let some parent := Compiler.isUnsafeRecName? n | throwError "Partial declaration {n}"
+        let some original := env.find? parent | throwError "Missing definition {parent}"
+        if original.isUnsafe || original.isPartial then throwError "Invalid original {parent}"
+        logInfo m!"Lean generated the runtime implementation {n}."
       if ci.type.hasSorry || (ci.value? true).any Expr.hasSorry then
         throwError "Incomplete declaration {n}"
       for ax in (← collectAxioms n) do
+        used := used.insert ax
         unless [`propext, `Classical.choice, `Quot.sound].contains ax do
           throwError "Unexpected axiom {ax} in {n}"
       decls := decls + 1
       if ci.isTheorem then thms := thms + 1
   unless thms > 0 do throwError "No theorems found"
   logInfo m!"Checked {decls} declarations, including {thms} theorems, in {modules.length} modules."
+  logInfo m!"Axioms used by the library: {used.toList}"
 
 private def proofPaths : List (Name × List Name) := [
   (`PrescribedLp.theorem_1_1, [

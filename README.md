@@ -100,12 +100,13 @@ With [elan](https://github.com/leanprover/elan) installed, run the following com
 1. `lake exe cache get`
 2. `lake build PrescribedLp`
 3. `lake env lean Verify.lean`
+4. `lake env lean --run Replay.lean`
 
 The [toolchain](lean-toolchain) selects Lean 4.37.0. The [manifest](lake-manifest.json) pins [PaperLib](https://github.com/google-deepmind/formal-papers), [TauCeti](https://github.com/TauCetiProject/TauCeti) and [mathlib](https://github.com/leanprover-community/mathlib4).
 
-[Verify.lean](Verify.lean) compares the project imports with the source files, checks all 3,255 declarations in 264 modules and traces 57 proofs. A [separate check](Verify.lean#L477-L515) expands the geometric conclusion of Theorem 1.1 in terms of local defining functions and the derivative of the unit normal. The library contains 2,714 theorem declarations and 25,727 lines of Lean, including the root module. No proof contains `sorry` or `admit`. There are no custom axioms. The only axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+[Verify.lean](Verify.lean) compares the project imports with the source files, checks all 3,255 declarations in 264 modules and traces 57 proofs. A [separate check](Verify.lean#L487-L525) expands the geometric conclusion of Theorem 1.1 in terms of local defining functions and the derivative of the unit normal. The library contains 2,714 theorem declarations and 25,727 lines of Lean, including the root module. No proof contains `sorry` or `admit`. There are no custom axioms. The only axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
 
-To replay the proofs in the Lean kernel, run `lake env leanchecker PrescribedLp`.
+[Replay.lean](Replay.lean) rechecks the project declarations in Lean’s kernel over the external imports. The command `lake env leanchecker PrescribedLp` provides an additional check.
 
 <details>
 <summary>Inspect the theorem statements and axioms in Lean</summary>

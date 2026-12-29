@@ -27,7 +27,7 @@ formalization:
     - "propext"
     - "Classical.choice"
     - "Quot.sound"
-  verification_command: "lake build PrescribedLp && lake env lean Verify.lean"
+  verification_command: "lake build PrescribedLp && lake env lean Verify.lean && lake env lean --run Replay.lean"
 
 results:
   - paper_ref: "Theorem quoted on p. 2 (Guan and Guan), additional proof"
