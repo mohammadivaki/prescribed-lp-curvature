@@ -87,7 +87,7 @@ On p. 3, the inclusion $(\pm R/\sqrt{n+1},0)\in P$ does not follow from origin s
 
 ### 2. The constant in Theorem 3.3
 
-In Theorem 3.3 (p. 10), “depending only on $n$ and $\alpha$” should not be taken literally. For $v=1$ and $f=a^{-q}$ in (3.2), the [unique solution](PrescribedLp/AuxiliaryDependence.lean) is $s=a$ for every $a>0$. In (3.3) the [estimate](PrescribedLp/Equation32.lean#L156) is uniform in $t$ since $v_t$ and $f_t$ have uniform positive lower bounds and uniform $C^4$ bounds.
+In Theorem 3.3 (p. 10), the constant in (3.3) also depends on positive lower bounds and $C^4$ bounds on $v$ and $f$ (for $v=1$ and $f=a^{-q}$ in (3.2), the [unique solution](PrescribedLp/AuxiliaryDependence.lean) is $s=a$ for every $a>0$). Along the homotopy in §3, $v_t$ and $f_t$ satisfy uniform positive lower bounds and uniform $C^4$ bounds, so the [estimate](PrescribedLp/Equation32.lean#L156) is uniform in $t$.
 
 ### 3. The open set in the proof of Theorem 1.1
 
