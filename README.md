@@ -28,13 +28,13 @@ Lean 4 (`v4.37.0`) formalization of *Prescribed L<sub>p</sub> curvature problem*
 
 ## Architecture
 
-[**Theorem 1.1**](PrescribedLp/Existence.lean) · Let $1\leq k<n$, $1<p<k+1$ and $\ell\geq 2$. For every positive even $f\in C^\ell(\mathbb{S}^n)$, there exists an origin-symmetric strictly convex hypersurface with support function $s$ satisfying
+[**Theorem 1.1**](PrescribedLp/Existence.lean) · Let $1\leq k\lt n$, $1\lt p\lt k+1$ and $\ell\geq 2$. For every positive even $f\in C^\ell(\mathbb{S}^n)$, there exists an origin-symmetric strictly convex hypersurface with support function $s$ satisfying
 
 $$
 f s^{p-1} S_k=1.
 $$
 
-The [hypersurface](PrescribedLp/Boundary.lean) is of class $C^{\ell+1,\alpha}$ for every $0<\alpha<1$. Here $S_k$ is the unnormalized elementary symmetric function of the principal curvatures.
+The [hypersurface](PrescribedLp/Boundary.lean) is of class $C^{\ell+1,\alpha}$ for every $0\lt \alpha\lt 1$. Here $S_k$ is the unnormalized elementary symmetric function of the principal curvatures.
 
 - [**§2**](PrescribedLp/SphereEstimates.lean) · The touching ellipse and the gradient estimate yield the bounds on the support function and the principal radii. The [higher-order estimates](PrescribedLp/Theorem25.lean) follow from the Evans–Krylov and Schauder estimates.
 - [**§3**](PrescribedLp/HighContinuation.lean) · The method of continuity yields a unique solution to (3.2). The [Leray–Schauder degree](PrescribedLp/IndexFour.lean) is $-1$ throughout the homotopy.
@@ -59,8 +59,8 @@ The declarations below belong to the namespace `PrescribedLp`.
 
 - [(2.1)](PrescribedLp/Elementary.lean), [(2.2) and (2.3)](PrescribedLp/Extrema.lean) · `eq_1_1_iff_2_1` follows from $S_k=\sigma_{n-k}/\sigma_n$. We [recover the hypersurface](PrescribedLp/Round.lean) from the gradient of the homogeneous extension of $s$ of degree one.
 - [Lemma 2.1](PrescribedLp/LargestRadius.lean) · In `lemma_2_1`, we [project](PrescribedLp/Projection.lean) onto the $x_1x_2$-plane, fix the horizontal semiaxis at $R/(4\sqrt{n+1})$ and increase the vertical semiaxis from $r/4$ until [first contact](PrescribedLp/EllipseContact.lean#L120). The [tangent comparison](PrescribedLp/EllipseRadius.lean#L34-L38) yields $\sin^2\theta\geq 3/4$. See [Note 1](#1-the-constant-in-lemma-21).
-- [Lemma 2.2](PrescribedLp/SphereEstimates.lean#L19) · For $0<\gamma<2(p-1)/k$, `lemma_2_2` holds with the same constant in every dimension $n>k$. Put $a=p-1-k\gamma/2>0$. For sufficiently large $\beta$, the quadratic $at^2+st(\log f)_1$ is increasing for $t\geq s\sqrt{\beta/2}$. Thus we may substitute the lower bound for $s_1$ on p. 6. In Lean we apply [Young’s inequality](PrescribedLp/Gradient.lean#L118-L143) to $ss_1(\log f)_1$.
-- [Proposition 2.3](PrescribedLp/SphereEstimates.lean) · In the [trace estimate](PrescribedLp/TraceEstimate.lean) we take $\gamma=(p-1)/k<1$ to bound $s^{\gamma-1}$ by $r^{\gamma-1}$, where $r=\min s$. The [Newton–Maclaurin inequality](PrescribedLp/Maclaurin.lean) yields the lower bound on the principal radii.
+- [Lemma 2.2](PrescribedLp/SphereEstimates.lean#L19) · For $0\lt \gamma\lt 2(p-1)/k$, `lemma_2_2` holds with the same constant in every dimension $n\gt k$. Put $a=p-1-k\gamma/2\gt 0$. For sufficiently large $\beta$, the quadratic $at^2+st(\log f)_1$ is increasing for $t\geq s\sqrt{\beta/2}$. Thus we may substitute the lower bound for $s_1$ on p. 6. In Lean we apply [Young’s inequality](PrescribedLp/Gradient.lean#L118-L143) to $ss_1(\log f)_1$.
+- [Proposition 2.3](PrescribedLp/SphereEstimates.lean) · In the [trace estimate](PrescribedLp/TraceEstimate.lean) we take $\gamma=(p-1)/k\lt 1$ to bound $s^{\gamma-1}$ by $r^{\gamma-1}$, where $r=\min s$. The [Newton–Maclaurin inequality](PrescribedLp/Maclaurin.lean) yields the lower bound on the principal radii.
 - [Remark 2.4](PrescribedLp/Remark24.lean) · `remark_2_4` proves the support function and $C^2$ bounds for normalized, positive, symmetric, concave functions homogeneous of degree one. The [application on p. 3](PrescribedLp/ChristoffelMinkowski.lean) concerns the even $L_p$ Christoffel–Minkowski problem.
 - [Theorem 2.5](PrescribedLp/Theorem25.lean) · `theorem_2_5` proves the uniform $C^{\ell+1,\alpha}$ estimate. We apply the [Evans–Krylov estimate](PrescribedLp/EKApplications.lean) on an annulus and the [Schauder estimates](PrescribedLp/LinearSchauder.lean) on spherical caps. The norms on the sphere are expressed in terms of the extension of degree zero.
 
@@ -83,11 +83,23 @@ The declarations below belong to the namespace `PrescribedLp`.
 
 ### 1. The constant in Lemma 2.1
 
-On p. 3, the inclusion $(\pm R/\sqrt{n+1},0)\in P$ does not follow from origin symmetry. Let $(a,b)\in P$ with $a=s(e_1)>R/\sqrt{n+1}$. Since $P$ contains the disk of radius $r$ centered at the origin and $|b|\leq r$, we have $(0,-b)\in P$. By convexity, the [midpoint](PrescribedLp/EllipseContact.lean#L44-L59) $(a/2,0)$ belongs to $P$. Hence, the points $(\pm R/(2\sqrt{n+1}),0)$ lie in the interior of $P$. Continuing the proof as on p. 4 with horizontal semiaxis $R/(4\sqrt{n+1})$, we obtain the [constant](PrescribedLp/Lemma21.lean#L20-L21) $C_n=128(n+1)/\sqrt{27}$, four times the printed value.
+On p. 3, the inclusion $(\pm R/\sqrt{n+1},0)\in P$ does not follow from origin symmetry. Let $(a,b)\in P$ with
+
+$$
+a=s(e_1)>\frac{R}{\sqrt{n+1}}.
+$$
+
+Since $P$ contains the disk of radius $r$ centered at the origin and $|b|\leq r$, we have $(0,-b)\in P$. By convexity, the [midpoint](PrescribedLp/EllipseContact.lean#L44-L59) $(a/2,0)$ belongs to $P$. Hence the points $(\pm R/(2\sqrt{n+1}),0)$ lie in the interior of $P$. Continuing the proof as on p. 4 with horizontal semiaxis $R/(4\sqrt{n+1})$, we obtain the [constant](PrescribedLp/Lemma21.lean#L20-L21)
+
+$$
+C_n=\frac{128(n+1)}{\sqrt{27}},
+$$
+
+four times the printed value.
 
 ### 2. The constant in Theorem 3.3
 
-In Theorem 3.3 (p. 10), the constant in (3.3) also depends on positive lower bounds and $C^4$ bounds on $v$ and $f$ (for $v=1$ and $f=a^{-q}$ in (3.2), the [unique solution](PrescribedLp/AuxiliaryDependence.lean) is $s=a$ for every $a>0$). Along the homotopy in §3, $v_t$ and $f_t$ satisfy uniform positive lower bounds and uniform $C^4$ bounds. Hence the [estimate](PrescribedLp/Equation32.lean#L156) is uniform in $t$.
+In Theorem 3.3 (p. 10), the constant in (3.3) also depends on positive lower bounds and $C^4$ bounds on $v$ and $f$ (for $v=1$ and $f=a^{-q}$ in (3.2), the [unique solution](PrescribedLp/AuxiliaryDependence.lean) is $s=a$ for every $a\gt 0$). Along the homotopy in §3, $v_t$ and $f_t$ satisfy uniform positive lower bounds and uniform $C^4$ bounds. Hence the [estimate](PrescribedLp/Equation32.lean#L156) is uniform in $t$.
 
 ### 3. The open set in the proof of Theorem 1.1
 
