@@ -1,6 +1,6 @@
 # Formalization of `doi:10.1016/j.aim.2024.109566`
 
-> **Version formalized** · The [journal article](https://doi.org/10.1016/j.aim.2024.109566), *Advances in Mathematics* **442** (2024), 109566. Page and equation numbers refer to the 15-page journal PDF.
+> **Version formalized** · The [journal article](https://doi.org/10.1016/j.aim.2024.109566) (2024), 15 pages. Numbering and page references follow this edition.
 
 Lean 4 (`v4.37.0`) formalization of *Prescribed L<sub>p</sub> curvature problem* by Yingxiang Hu and Mohammad N. Ivaki.
 
@@ -11,10 +11,10 @@ Lean 4 (`v4.37.0`) formalization of *Prescribed L<sub>p</sub> curvature problem*
 - **Title** · *Prescribed L<sub>p</sub> curvature problem*
 - **Authors** · Yingxiang Hu and Mohammad N. Ivaki
 - **Source** · *Advances in Mathematics* **442** (2024), 109566 · [DOI 10.1016/j.aim.2024.109566](https://doi.org/10.1016/j.aim.2024.109566)
-- **Copyright of the journal article** · © 2024 Yingxiang Hu and Mohammad N. Ivaki. Published by Elsevier Inc.
+- **Copyright** · © 2024 Yingxiang Hu and Mohammad N. Ivaki. Published by Elsevier Inc.
 - **Source paper license** · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - **Disclaimer of warranties** · [Section 5 of CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode.en#s5) applies to the material distributed under that license.
-- **Adaptation** · The Lean proofs and this guide were prepared with AI assistance. The [source correspondence](#source-correspondence) describes the proofs. The [formalization notes](#formalization-notes) explain the correction to the proof of Lemma 2.1, the dependence of the constant in Theorem 3.3 and the choice of the open set in §3.
+- **Adaptation** · The Lean proofs and documentation were prepared with AI assistance. The [source correspondence](#source-correspondence) describes the proofs. The [formalization notes](#formalization-notes) explain the correction to the proof of Lemma 2.1, the dependence of the constant in Theorem 3.3 and the choice of the open set in §3.
 - **Formalization license** · The repository specifies no separate license for the original Lean code. The PaperLib and TauCeti adaptations are under the [Apache License 2.0](LICENSES/Apache-2.0.txt).
 
 <details>
@@ -87,48 +87,54 @@ On p. 3, the inclusion $(\pm R/\sqrt{n+1},0)\in P$ does not follow from origin s
 
 ### 2. The constant in Theorem 3.3
 
-In Theorem 3.3 (p. 10), the constant in (3.3) also depends on positive lower bounds and $C^4$ bounds on $v$ and $f$ (for $v=1$ and $f=a^{-q}$ in (3.2), the [unique solution](PrescribedLp/AuxiliaryDependence.lean) is $s=a$ for every $a>0$). Along the homotopy in §3, $v_t$ and $f_t$ satisfy uniform positive lower bounds and uniform $C^4$ bounds, so the [estimate](PrescribedLp/Equation32.lean#L156) is uniform in $t$.
+In Theorem 3.3 (p. 10), the constant in (3.3) also depends on positive lower bounds and $C^4$ bounds on $v$ and $f$ (for $v=1$ and $f=a^{-q}$ in (3.2), the [unique solution](PrescribedLp/AuxiliaryDependence.lean) is $s=a$ for every $a>0$). Along the homotopy in §3, $v_t$ and $f_t$ satisfy uniform positive lower bounds and uniform $C^4$ bounds. Hence the [estimate](PrescribedLp/Equation32.lean#L156) is uniform in $t$.
 
 ### 3. The open set in the proof of Theorem 1.1
 
-On p. 11, the ball $\mathcal{O}$ is defined using the $C^5$ norm, whereas $\mathcal{B}=C^4_{\mathrm{even}}(\mathbb{S}^n)$. In the [Lean formalization](PrescribedLp/FourEmbedding.lean#L26), we take the [open ball](PrescribedLp/IndexFour.lean#L84-L90) $\mathcal{O}$ in the $C^4$ norm. Alternatively, one may take $\mathcal{B}=C^5_{\mathrm{even}}(\mathbb{S}^n)$ and retain the original definition of $\mathcal{O}$. In either case, the degree argument requires only $C^4$ data. For $\ell=2,3$, the conclusion follows by [approximation](PrescribedLp/ApproximationLimit.lean#L22) in view of the uniform estimates in §2.
+On p. 11, the ball $\mathcal{O}$ is defined using the $C^5$ norm, whereas $\mathcal{B}=C^4_{\mathrm{even}}(\mathbb{S}^n)$. In the [Lean formalization](PrescribedLp/FourEmbedding.lean#L26), we take the [open ball](PrescribedLp/IndexFour.lean#L84-L90) $\mathcal{O}$ in the $C^4$ norm. Alternatively, one may take $\mathcal{B}=C^5_{\mathrm{even}}(\mathbb{S}^n)$ and keep the original definition of $\mathcal{O}$. In either case, the degree argument requires only $C^4$ data. For $\ell=2,3$, the conclusion follows by [approximation](PrescribedLp/ApproximationLimit.lean#L22) in view of the uniform estimates in §2.
 
 ## Build and Verification
 
 With [elan](https://github.com/leanprover/elan) installed, run the following commands at the repository root.
 
-1. `lake exe cache get`
-2. `lake build PrescribedLp`
-3. `lake env lean Verify.lean`
-4. `lake env lean --run Replay.lean`
+```sh
+lake exe cache get
+lake build PrescribedLp
+lake env lean Verify.lean
+lake env lean --run Replay.lean
+```
 
 The [toolchain](lean-toolchain) selects Lean 4.37.0. The [manifest](lake-manifest.json) pins [PaperLib](https://github.com/google-deepmind/formal-papers), [TauCeti](https://github.com/TauCetiProject/TauCeti) and [mathlib](https://github.com/leanprover-community/mathlib4).
 
-[Verify.lean](Verify.lean) compares the project imports with the source files, checks all 3,255 declarations in 264 modules and traces 57 proofs. A [separate check](Verify.lean#L487-L525) expands the geometric conclusion of Theorem 1.1 in terms of local defining functions and the derivative of the unit normal. The library contains 2,714 theorem declarations and 25,727 lines of Lean, including the root module. No proof contains `sorry` or `admit`. There are no custom axioms. The only axiom dependencies are `propext`, `Classical.choice` and `Quot.sound`.
+[Verify.lean](Verify.lean) compares the project imports with the source files, checks all 3,255 declarations in 264 modules and traces 57 proofs. A [separate check](Verify.lean#L487-L525) expands the geometric conclusion of Theorem 1.1 in terms of local defining functions and the derivative of the unit normal. The library contains 2,714 theorem declarations and 25,727 lines of Lean, including the root module. No proof contains `sorry` or `admit`. There are no custom axioms. The only axioms used are `propext`, `Classical.choice` and `Quot.sound`.
 
-[Replay.lean](Replay.lean) rechecks the project declarations in Lean’s kernel over the external imports. The command `lake env leanchecker PrescribedLp` provides an additional check.
+[Replay.lean](Replay.lean) rechecks the project declarations in the Lean kernel over the external imports. The command `lake env leanchecker PrescribedLp` provides an additional check.
 
 <details>
-<summary>Inspect the theorem statements and axioms in Lean</summary>
+<summary>Inspect the main results in Lean</summary>
 
-`import PrescribedLp`<br>
-`open PrescribedLp`<br>
-`#check theorem_1_1`<br>
-`#check theorem_1_1_boundary`<br>
-`#check guan_guan`<br>
-`#check lemma_2_1`<br>
-`#check lemma_2_2`<br>
-`#check proposition_2_3`<br>
-`#check remark_2_4`<br>
-`#check theorem_2_5`<br>
-`#check proposition_3_1_corollary_3_2`<br>
-`#check eq_3_2_iff_prescribed`<br>
-`#check theorem_3_3_sphere`<br>
-`#check theorem_3_3_sphere_uniform`<br>
-`#check theorem_3_3_counterexample`<br>
-`#check Spherical.Problem.degree_four`<br>
-`#print axioms theorem_1_1`<br>
-`#print axioms theorem_1_1_boundary`<br>
-`#print axioms guan_guan`
+```lean
+import PrescribedLp
+open PrescribedLp
+
+#check theorem_1_1
+#check theorem_1_1_boundary
+#check guan_guan
+#check lemma_2_1
+#check lemma_2_2
+#check proposition_2_3
+#check remark_2_4
+#check theorem_2_5
+#check proposition_3_1_corollary_3_2
+#check eq_3_2_iff_prescribed
+#check theorem_3_3_sphere
+#check theorem_3_3_sphere_uniform
+#check theorem_3_3_counterexample
+#check Spherical.Problem.degree_four
+
+#print axioms theorem_1_1
+#print axioms theorem_1_1_boundary
+#print axioms guan_guan
+```
 
 </details>
